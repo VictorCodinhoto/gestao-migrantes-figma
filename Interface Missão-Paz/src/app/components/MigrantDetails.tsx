@@ -25,24 +25,24 @@ export function MigrantDetails() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-start justify-between">
-        <div className="flex items-center gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+        <div className="flex flex-col sm:flex-row items-start gap-4">
           <Button variant="ghost" size="sm" onClick={() => navigate("/migrants")}>
             <ArrowLeft className="w-4 h-4 mr-2" />
             Voltar
           </Button>
           <div>
-            <div className="flex items-center gap-3">
-              <h2 className="text-2xl font-semibold text-gray-900">{migrant.title}</h2>
-              <Badge variant="outline">ID: {migrant.id}</Badge>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+              <h2 className="text-xl sm:text-2xl text-gray-900">{migrant.title}</h2>
+              <Badge variant="outline" className="w-fit">ID: {migrant.id}</Badge>
             </div>
-            <p className="text-gray-600 mt-1">
+            <p className="text-sm sm:text-base text-gray-600 mt-1">
               Primeiro atendimento: {migrant.firstServiceDate}
             </p>
           </div>
         </div>
-        <Link to={`/migrants/${id}/edit`}>
-          <Button variant="outline">
+        <Link to={`/migrants/${id}/edit`} className="w-full sm:w-auto">
+          <Button variant="outline" className="w-full sm:w-auto">
             <Edit className="w-4 h-4 mr-2" />
             Editar
           </Button>
@@ -92,16 +92,16 @@ export function MigrantDetails() {
 
       {/* Tabs with Details */}
       <Tabs defaultValue="personal" className="w-full">
-        <TabsList className="grid w-full grid-cols-4">
-          <TabsTrigger value="personal">Dados Pessoais</TabsTrigger>
-          <TabsTrigger value="address">Endereço</TabsTrigger>
-          <TabsTrigger value="documents">Documentos</TabsTrigger>
-          <TabsTrigger value="family">Família</TabsTrigger>
+        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4">
+          <TabsTrigger value="personal" className="text-xs sm:text-sm">Dados Pessoais</TabsTrigger>
+          <TabsTrigger value="address" className="text-xs sm:text-sm">Endereço</TabsTrigger>
+          <TabsTrigger value="documents" className="text-xs sm:text-sm">Documentos</TabsTrigger>
+          <TabsTrigger value="family" className="text-xs sm:text-sm">Família</TabsTrigger>
         </TabsList>
 
         <TabsContent value="personal" className="space-y-4">
-          <Card className="p-6">
-            <h3 className="text-lg font-medium text-gray-900 mb-4">Informações Pessoais</h3>
+          <Card className="p-4 sm:p-6">
+            <h3 className="text-base sm:text-lg text-gray-900 mb-4">Informações Pessoais</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <InfoItem label="Sexo" value={migrant.gender} />
               <InfoItem label="Data de Nascimento" value={migrant.birthDate} />

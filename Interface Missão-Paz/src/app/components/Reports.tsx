@@ -26,16 +26,16 @@ export function Reports() {
     <div className="space-y-6">
       {/* Page Header */}
       <div>
-        <h2 className="text-2xl font-semibold text-gray-900">Relatórios</h2>
-        <p className="text-gray-600 mt-1">
+        <h2 className="text-xl sm:text-2xl text-gray-900">Relatórios</h2>
+        <p className="text-sm sm:text-base text-gray-600 mt-1">
           Gere relatórios personalizados sobre os atendimentos
         </p>
       </div>
 
       {/* Report Configuration */}
-      <Card className="p-6">
-        <h3 className="text-lg font-medium text-gray-900 mb-6">Configuração do Relatório</h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <Card className="p-4 sm:p-6">
+        <h3 className="text-base sm:text-lg text-gray-900 mb-4 sm:mb-6">Configuração do Relatório</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           <div className="lg:col-span-2">
             <Label htmlFor="reportType">Tipo de Relatório</Label>
             <Select value={reportType} onValueChange={setReportType}>

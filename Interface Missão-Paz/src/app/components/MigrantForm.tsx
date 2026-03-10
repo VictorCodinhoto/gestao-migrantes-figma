@@ -59,16 +59,16 @@ export function MigrantForm() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-4">
         <Button variant="ghost" size="sm" onClick={() => navigate("/migrants")}>
           <ArrowLeft className="w-4 h-4 mr-2" />
           Voltar
         </Button>
         <div>
-          <h2 className="text-2xl font-semibold text-gray-900">
+          <h2 className="text-xl sm:text-2xl text-gray-900">
             {isEditing ? "Editar Migrante" : "Novo Migrante"}
           </h2>
-          <p className="text-gray-600 mt-1">
+          <p className="text-sm sm:text-base text-gray-600 mt-1">
             {isEditing
               ? "Atualize as informações do migrante"
               : "Preencha os dados para cadastrar um novo migrante"}
@@ -78,9 +78,9 @@ export function MigrantForm() {
 
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Personal Information */}
-        <Card className="p-6">
-          <h3 className="text-lg font-medium text-gray-900 mb-6">Dados Pessoais</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <Card className="p-4 sm:p-6">
+          <h3 className="text-base sm:text-lg text-gray-900 mb-4 sm:mb-6">Dados Pessoais</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             <div>
               <Label htmlFor="firstServiceDate">Data Primeiro Atendimento *</Label>
               <Input
@@ -203,9 +203,9 @@ export function MigrantForm() {
         </Card>
 
         {/* Family Information */}
-        <Card className="p-6">
-          <h3 className="text-lg font-medium text-gray-900 mb-6">Informações Familiares</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <Card className="p-4 sm:p-6">
+          <h3 className="text-base sm:text-lg text-gray-900 mb-4 sm:mb-6">Informações Familiares</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             <div>
               <Label htmlFor="motherName">Nome da Mãe *</Label>
               <Input
@@ -273,9 +273,9 @@ export function MigrantForm() {
         </Card>
 
         {/* Address Information */}
-        <Card className="p-6">
-          <h3 className="text-lg font-medium text-gray-900 mb-6">Endereço</h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <Card className="p-4 sm:p-6">
+          <h3 className="text-base sm:text-lg text-gray-900 mb-4 sm:mb-6">Endereço</h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
             <div className="md:col-span-2">
               <Label htmlFor="street">Rua</Label>
               <Input
